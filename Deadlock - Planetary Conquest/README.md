@@ -31,6 +31,16 @@ server clears the game list.
 3. Enter a Name, the Address (plus a path if the server runs under one) and the Port (the lobby port, 8047 by
    default).
 
+## Screenshots
+
+<p align="center"><img src="docs/screenshots/6-multiplayer-server-window.png" alt="Run your own server: the server window shows the address and ports players enter"><br><em>Run your own server: the server window shows the address and ports players enter.</em></p>
+
+<p align="center"><img src="docs/screenshots/3-multi-player-setup-rpn.png" alt="Multi-Player Setup now offers Internet via Retro Play Network (RPN) Server"><br><em>Multi-Player Setup now offers Internet via Retro Play Network (RPN) Server.</em></p>
+
+<p align="center"><img src="docs/screenshots/4-host-a-game.png" alt="Host a game: pick the server, a callsign and an optional password"><br><em>Host a game: pick the server, a callsign and an optional password.</em></p>
+
+<p align="center"><img src="docs/screenshots/5-join-a-network-game.png" alt="Join a game: open games on the server, with their seats, map and rules"><br><em>Join a game: open games on the server, with their seats, map and rules.</em></p>
+
 ## Running behind a reverse proxy
 To serve it under a path such as `games.example.com/deadlock`:
 1. In `rpn.env`, set `RPN_LOBBY_BIND=127.0.0.1` and `RPN_TRUST_PROXY=1`.
@@ -51,8 +61,9 @@ Players then use the Address `games.example.com/deadlock` and the Port `80`.
 
 ## Legal
 
-Unofficial and not affiliated with or endorsed by Accolade, Atari or any current rights holder. Contains no part of the
-game. See [LEGAL.md](../LEGAL.md) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Unofficial and not affiliated with or endorsed by Accolade, Atari or any current rights holder. Contains no game
+files; screenshots show the software running with the original game. See [LEGAL.md](../LEGAL.md) and
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## Licence
 

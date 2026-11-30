@@ -5,8 +5,9 @@ affiliated with, endorsed by or sponsored by the publishers or rights holders of
 Accolade, Atari and any current owner of the rights to Deadlock: Planetary Conquest, nor by the operators of the
 former MPlayer and TEN (Total Entertainment Network) services.
 
-**No game content.** This repository contains no part of any game: none of its program code, art, sound, music, video
-or text. Players need their own legally obtained copy of each game. The servers only help players find each other and
+**No game files.** This repository contains no part of any game's files: none of its program code, art, sound, music,
+video or text. The screenshots in the documentation show the software running with the original game, to explain how
+it works; the game's artwork they show belongs to its rights holders. Players need their own legally obtained copy of each game. The servers only help players find each other and
 pass on their games' own network traffic, unread.
 
 **Trademarks.** Deadlock: Planetary Conquest, Accolade, MPlayer, TEN, Windows and other names used here are trademarks

@@ -17,7 +17,7 @@ Downloads: [releases](https://github.com/retrogametools/retro-play-network/relea
 
 ## Legal
 
-Unofficial and not affiliated with or endorsed by any game's publisher or rights holder. Contains no part of any game.
+Unofficial and not affiliated with or endorsed by any game's publisher or rights holder. Contains no game files.
 See [LEGAL.md](LEGAL.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licence
