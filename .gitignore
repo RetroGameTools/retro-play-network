@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.env
+*.sqlite3
+*.sqlite3-*
+build/
+# Built by tools/build_single_file.py and tools/build_exe.py; releases are built by GitHub Actions
+dist/

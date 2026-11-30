@@ -1,0 +1,15 @@
+# Example systemd unit for running the server on Linux. Adjust the user and folder to your setup.
+[Unit]
+Description=Deadlock multiplayer server (lobby + relay)
+After=network-online.target
+
+[Service]
+User=deadlock
+WorkingDirectory=/opt/deadlock-mp-server
+ExecStart=/usr/bin/python3 /opt/deadlock-mp-server/run_deadlock_rpn_multiplayer_server.pyw
+Environment=RPN_NO_PAUSE=1
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

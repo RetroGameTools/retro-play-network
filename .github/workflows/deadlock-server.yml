@@ -1,0 +1,85 @@
+# Retro Play Network Multiplayer Server for Deadlock: builds and tests on every change, and publishes a release for each
+# "deadlock-server-v<version>" tag (the version must match __version__ in rpn_server/__init__.py).
+name: Deadlock multiplayer server
+
+on:
+  push:
+    branches: [main]
+    tags: ["deadlock-server-v*"]
+    # (Branch pushes build only when this server changed. Tag pushes always build: GitHub skips path filters for tags.)
+    paths: ["Deadlock - Planetary Conquest/**", "licenses/**", "*.md", "LICENSE", ".github/workflows/deadlock-server.yml"]
+  pull_request:
+    paths: ["Deadlock - Planetary Conquest/**", "licenses/**", "*.md", "LICENSE", ".github/workflows/deadlock-server.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: "Deadlock - Planetary Conquest"
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      # 32-bit Python 3.8: the last Python that runs on Windows 7, so the .exe runs on Windows 7 SP1 to 11.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8.10"
+          architecture: x86
+
+      - name: Install PyInstaller
+        run: python -m pip install --disable-pip-version-check pyinstaller==5.13.2
+
+      - name: Build the single-file server and the Windows program
+        run: python tools/build_exe.py python
+
+      - name: Run the tests (the .exe's included)
+        run: python -m unittest discover -s tests
+
+      - name: Check the tag matches the server's version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(python -c "import rpn_server; print(rpn_server.__version__)")"
+          if [ "${GITHUB_REF_NAME}" != "deadlock-server-v$version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match the server's version ($version)."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deadlock-rpn-multiplayer-server
+          path: "Deadlock - Planetary Conquest/dist/"
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: deadlock-rpn-multiplayer-server
+          path: server
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#deadlock-server-v}"
+          zip_name="deadlock-rpn-multiplayer-server-$version.zip"
+          (cd server && zip -qr "../$zip_name" .)
+          gh release create "$GITHUB_REF_NAME" "$zip_name" \
+            server/run_deadlock_rpn_multiplayer_server.exe server/run_deadlock_rpn_multiplayer_server.py \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Retro Play Network Multiplayer Server for Deadlock $version" \
+            --notes "The Retro Play Network multiplayer server for Deadlock: Planetary Conquest, version $version. On Windows 7 to 11, run \`run_deadlock_rpn_multiplayer_server.exe\` (no Python needed); anywhere with Python 3.8 or later, run \`python run_deadlock_rpn_multiplayer_server.py\`. The zip holds both, with \`rpn.env.example\`, the licence and the legal notices."
